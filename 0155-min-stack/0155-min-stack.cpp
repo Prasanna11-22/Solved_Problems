@@ -1,51 +1,60 @@
 class MinStack {
 public:
-    stack<long long> st;
-    long long mini;
+stack<long long> st;
+long long mini=LLONG_MAX;
+//top=2*old_min-new_min
     MinStack() {
-        mini=LLONG_MAX;
-    }
+}
     
-    void push(int value) 
-    {
-        long long x=value;
-        if(st.empty())
+    void push(int value) {
+
+        if(st.empty()) 
         {
-            st.push(x);
-            mini=x;
+            st.push(value);
+            mini=value;
+            return;
         }
-    
-        else if(x<mini)
+
+        if(!st.empty()&&value>=mini)
         {
-            long long e=(2*x)-mini;
-            st.push(e);
-            mini=x;
+            st.push(value);
+            return;
         }
-        else
+
+
+        if(!st.empty())
         {
-            st.push(x);
+        long long enc=2LL*value-mini;
+        st.push(enc);
         }
+        
+        mini=value;
+
+        return;
     }
     
     void pop() {
-        if(st.top()<mini)
-        { 
-        mini=(2*mini)-st.top();
+        
+        if(st.top()>=mini)
+        {
+            st.pop();
+            return;
         }
-        st.pop();
+
+        long long real_min=(2LL*mini)-st.top();
+        mini=real_min;
+        st.pop();   
     }
     
-    int top() {
-        if(st.top()<mini)
-        {
-        return mini; 
-        }
-    
-        return st.top();
+    int top() 
+    {
+        if(st.top()>=mini) return st.top(); 
+        
+        return mini;
     }
     
     int getMin() {
-         return mini; 
+        return mini;
     }
 };
 

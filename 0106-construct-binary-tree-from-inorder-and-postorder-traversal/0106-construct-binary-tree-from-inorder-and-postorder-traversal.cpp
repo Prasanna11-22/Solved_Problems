@@ -26,7 +26,7 @@ TreeNode* rec(vector<int>& inord,vector<int>&postord ,int l,int r)
 
     int mid=mp[val];
 
-    cout<<val<<" "<<root->val<<" "<<mid<<endl;
+    //cout<<val<<" "<<root->val<<" "<<mid<<endl;
 
     root->right=rec(inord,postord,mid+1,r);
     root->left=rec(inord,postord,l,mid-1);

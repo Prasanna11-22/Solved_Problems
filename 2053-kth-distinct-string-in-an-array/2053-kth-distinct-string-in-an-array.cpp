@@ -14,7 +14,7 @@ public:
 
         for(auto a : mp)
         {
-            //cout<<a.first<<" "<<a.second.first<<" "<<a.second.second<<endl;
+          
             if(a.second.second==1)
             {            
             m.push_back({a.second.first,a.first});
@@ -31,12 +31,6 @@ public:
             m.pop_back();
             a--;
         }
-
-        // for(auto a : m)
-        // {
-        //     //if()
-        //     cout<<a.first<<" "<<a.second<<" "<<endl;
-        // }
 
 
        if(!m.empty()) return m.back().second;
